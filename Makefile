@@ -1,4 +1,6 @@
 APP := dist/Jal.app
+VERSION := $(shell plutil -extract CFBundleShortVersionString raw Resources/Info.plist)
+ARCHIVE := dist/Jal-$(VERSION)-$(shell uname -m).zip
 CORE := jal-core/target/release/libjal_core.a
 RUST_SOURCES := $(wildcard jal-core/src/*.rs jal-core/src/bin/*.rs)
 BINDINGS := Generated/JalCore/jal_core.swift Generated/jal_coreFFI/jal_coreFFI.h Generated/jal_coreFFI/module.modulemap
@@ -9,7 +11,7 @@ export MACOSX_DEPLOYMENT_TARGET := 14.0
 SDK_VERSION := $(shell xcrun --show-sdk-version)
 APP_PLATFORM := -Xlinker -platform_version -Xlinker macos -Xlinker $(MACOSX_DEPLOYMENT_TARGET) -Xlinker $(SDK_VERSION)
 
-.PHONY: app run test bench bindings
+.PHONY: app run test bench bindings release
 
 app: bindings
 	swift build -c release --product Jal $(SWIFT_FLAGS) $(APP_PLATFORM)
@@ -19,6 +21,10 @@ app: bindings
 	cp Resources/Jal.icns $(APP)/Contents/Resources/
 	codesign --force --sign - $(APP)
 	codesign --verify --strict $(APP)
+
+release: test app
+	ditto -c -k --keepParent --norsrc $(APP) $(ARCHIVE)
+	shasum -a 256 $(ARCHIVE)
 
 run: app
 	open $(APP)
