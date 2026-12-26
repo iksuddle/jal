@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+<title>Jal</title>
+<defs>
+  <linearGradient id="face" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop stop-color="#323235"/><stop offset="1" stop-color="#101012"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop stop-color="#ffffff" stop-opacity=".38"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".02"/><stop offset="1" stop-color="#000000" stop-opacity=".16"/>
+  </linearGradient>
+</defs>
+<path fill="url(#face)" stroke="url(#edge)" stroke-width="5" d="M 347.00 100.00 H 677 C 762.00 100.00 804.00 100.00 849.00 125.00 C 871.00 137.00 887.00 153.00 899.00 175.00 C 924.00 220.00 924.00 262.00 924.00 347.00 V 677 C 924.00 762.00 924.00 804.00 899.00 849.00 C 887.00 871.00 871.00 887.00 849.00 899.00 C 804.00 924.00 762.00 924.00 677.00 924.00 H 347 C 262.00 924.00 220.00 924.00 175.00 899.00 C 153.00 887.00 137.00 871.00 125.00 849.00 C 100.00 804.00 100.00 762.00 100.00 677.00 V 347 C 100.00 262.00 100.00 220.00 125.00 175.00 C 137.00 153.00 153.00 137.00 175.00 125.00 C 220.00 100.00 262.00 100.00 347.00 100.00 Z"/>
+<path d="M544 320 H682 Q734 320 734 372 V519 Q734 571 682 571 H278 M409 440 L278 571 L409 702" fill="none" stroke="#fbfbfc" stroke-width="52" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,19 @@
+# macOS and Xcode
+.DS_Store
+xcuserdata/
+
+# Build products and generated bindings
+.build/
+.swiftpm/
+Generated/
+jal-core/target/
+dist/
+
+# Local environment and signing credentials
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.provisionprofile
+*.mobileprovision
